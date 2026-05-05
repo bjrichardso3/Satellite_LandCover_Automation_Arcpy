@@ -19,11 +19,11 @@ def classify_scene(ndvi_path, ndwi_path, nbr_path, out_path):
     arcpy.env.cellSize = ndvi
     arcpy.env.outputCoordinateSystem = arcpy.Describe(ndvi).spatialReference
 
-    lc = Con(ndwi > 0.3, 1,  # Water
-        Con(nbr < 0.2, 5,   # Burned / logged
-        Con(ndvi > 0.6, 2,  # Forest
-        Con((ndvi > 0.3) & (ndvi <= 0.6), 3,  # Grassland/Agriculture
-        Con((ndvi > 0.0) & (ndvi <= 0.3), 4, 0)))))  # Sparse vegetation (else 0)
+    lc = Con(ndwi > 0.3, 8,  # Water
+        Con(nbr < 0.2, 2,   # Burned / logged/ Barren
+        Con(ndvi > 0.6, 4,  # Forest
+        Con((ndvi > 0.3) & (ndvi <= 0.6), 3,  # Grassland/ Agriculture
+        Con((ndvi > 0.0) & (ndvi <= 0.3), 6, 0)))))  #Shrubs/ Sparse vegetation (else 0)
 
     lc.save(out_path)
 
